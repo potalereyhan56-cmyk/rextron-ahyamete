@@ -1,0 +1,83 @@
+{
+  "remarks": "Rextron Wire - Connect HWD",
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "socks-in",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": true
+      }
+    },
+    {
+      "tag": "http-in",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {}
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "remarks": "Rextron Wire - Connect HWD",
+      "protocol": "hysteria",
+      "settings": {
+        "address": "45.128.60.220",
+        "port": 2087,
+        "version": 2
+      },
+      "streamSettings": {
+        "hysteriaSettings": {
+          "auth": "g-_8MZbu2EOiZkZHJ3KmE9BtgFSJKR7-:gcnIaLTkcFu3H8PokhGrhPBYI6qog89Hq6KCg7WXIPQ",
+          "version": 2
+        },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h3"
+          ],
+          "serverName": "api.jakemods.shop",
+          "show": false
+        },
+        "finalmask": {
+          "quicParams": {
+            "disableChromeParrot": true
+          }
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "network": "tcp",
+        "port": "39000-39999",
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "network": "udp",
+        "port": "10000-10999",
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
